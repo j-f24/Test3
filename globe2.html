@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://unpkg.com/globe.gl"></script>
+<style>
+body { margin: 0; overflow: hidden; }
+#globe { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+
+<script>
+const globe = Globe()
+.globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+.onGlobeClick(({ lat, lng }) => {
+let continent = "Unknown";
+
+// Approximate continent detection
+if (lat > 0 && lng < -30 && lng > -170) continent = "North America";
+else if (lat < 0 && lng < -30) continent = "South America";
+else if (lat > 35 && lng > -10 && lng < 60) continent = "Europe";
+else if (lat < 35 && lat > -35 && lng > 10 && lng < 50) continent = "Africa";
+else if (lat > 0 && lng > 60) continent = "Asia";
+else if (lat < -35 && lng > 110) continent = "Australia";
+
+// Send continent name to MIT App Inventor
+if (window.AppInventor) {
+window.AppInventor.setWebViewString(continent);
+} else {
+console.log("Clicked continent:", continent); // fallback for browser testing
+}
+})
+(document.getElementById('globe'));
+</script>
+</body>
+</html>
